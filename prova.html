@@ -1,0 +1,175 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Provas e Avalia??es ? EduGest?o</title>
+    <link href="https://cdn.jsdelivr.net/npm/@mdi/font@6.9.96/css/materialdesignicons.min.css" rel="stylesheet">
+    <style>
+        :root{--bg:#f6f8fb;--accent:#0b63e5;--muted:#6b7280;--card:#fff;--success:#10b981}
+        html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;background:var(--bg);color:#0f172a}
+        .app{display:flex;min-height:100vh}
+        .sidebar{width:220px;background:linear-gradient(180deg,#fff,#fbfdff);border-right:1px solid rgba(15,23,42,0.04);padding:22px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between}
+        .brand{display:flex;align-items:center;gap:12px}
+        .logo{width:36px;height:36px;border-radius:8px;background:linear-gradient(180deg,var(--accent),#0a57c2);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+        nav{margin-top:24px}
+        nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:var(--muted);text-decoration:none;margin-bottom:6px}
+        nav a.active{background:rgba(11,99,229,0.06);color:var(--accent);font-weight:600}
+        .sectionTitle{font-size:12px;color:#94a3b8;margin:12px 6px}
+        .avatar{width:38px;height:38px;border-radius:50%;background:#0b63e5;color:#fff;display:flex;align-items:center;justify-content:center}
+        main{flex:1;padding:18px 24px}
+        .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+        .pageTitle{font-size:20px;font-weight:700}
+        .breadcrumb{font-size:13px;color:var(--muted);margin-top:6px}
+        .controls{display:flex;gap:12px;align-items:center}
+        .search{padding:8px 12px;border-radius:8px;border:1px solid #e6eef9;min-width:220px}
+        .btn{background:linear-gradient(180deg,var(--accent),#0a57c2);color:#fff;padding:10px 14px;border-radius:8px;border:0;cursor:pointer}
+        .grid{display:grid;grid-template-columns:360px 1fr;gap:18px}
+        .card{background:var(--card);padding:16px;border-radius:10px;border:1px solid rgba(15,23,42,0.03)}
+        .form-row{display:flex;flex-direction:column;gap:10px}
+        select.input, .input{padding:10px;border-radius:8px;border:1px solid #e6eef9}
+        .gabarito{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:260px}
+        .gabarito .cell{width:36px;height:36px;border-radius:8px;background:#f1f5f9;display:flex;align-items:center;justify-content:center;font-weight:600}
+        .question-list{display:flex;flex-direction:column;gap:12px}
+        .question{border-radius:8px;padding:14px;border:1px solid rgba(15,23,42,0.04);background:#fff}
+        .q-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+        .options{display:flex;flex-direction:column;gap:8px}
+        .opt{padding:12px;border-radius:8px;background:#f8fafc;border:1px solid rgba(15,23,42,0.03);display:flex;align-items:center;gap:10px}
+        .opt.selected{background:#eef6ff;border-color:rgba(11,99,229,0.18)}
+        .label{width:34px;height:34px;border-radius:6px;background:#fff;border:1px solid rgba(15,23,42,0.04);display:flex;align-items:center;justify-content:center;font-weight:700}
+        .meta{font-size:13px;color:var(--muted);margin-top:8px}
+        .small-btn{background:#fff;border:1px solid rgba(15,23,42,0.06);padding:8px;border-radius:8px;cursor:pointer}
+        .top-right{display:flex;gap:10px;align-items:center}
+    </style>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div>
+                <div class="brand"><div class="logo">EG</div><div><div style="font-weight:700">EduGest?o</div><div style="font-size:12px;color:var(--muted)">Gest?o Educacional</div></div></div>
+                <nav>
+                    <a href="dashboard.html"><i class="mdi mdi-view-dashboard-outline"></i> Dashboard</a>
+                    <a href="associacoes.html"><i class="mdi mdi-account-multiple-outline"></i> Associa??es</a>
+                    <a href="municipios.html"><i class="mdi mdi-map-marker-outline"></i> Munic?pios</a>
+                    <a href="escolas.html"><i class="mdi mdi-school-outline"></i> Escolas</a>
+                    <a href="turmas.html"><i class="mdi mdi-account-group-outline"></i> Turmas</a>
+                    <a href="aluno.html"><i class="mdi mdi-account-outline"></i> Alunos</a>
+                </nav>
+                <div class="sectionTitle">AVALIA??ES</div>
+                <nav>
+                    <a class="active" href="prova.html"><i class="mdi mdi-file-document-outline"></i> Provas</a>
+                    <a href="gabarito.html"><i class="mdi mdi-file-check-outline"></i> Gabaritos</a>
+                </nav>
+                <div class="sectionTitle">RELAT?RIOS</div>
+                <nav>
+                    <a href="relatorios.html"><i class="mdi mdi-chart-box-outline"></i> Desempenho</a>
+                    <a href="relatorios.html"><i class="mdi mdi-printer-outline"></i> Impress?o</a>
+                </nav>
+            </div>
+            <div style="margin-top:18px">
+                <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;background:linear-gradient(180deg,#fff,#fbfdff)"><div class="avatar">AD</div><div><div style="font-weight:600">Administrador</div><div style="font-size:12px;color:var(--muted)">admin@edugestao.gov.br</div></div></div>
+            </div>
+        </aside>
+
+        <main>
+            <div class="header">
+                <div>
+                    <div class="pageTitle">Provas e Avalia??es</div>
+                    <div class="breadcrumb">Avalia??es ? Provas</div>
+                </div>
+                <div class="controls">
+                    <input class="search" placeholder="Buscar prova...">
+                    <button class="btn">+ Nova Prova</button>
+                </div>
+            </div>
+
+            <div class="grid">
+                <div style="display:flex;flex-direction:column;gap:14px">
+                    <div class="card">
+                        <h4 style="margin:0 0 8px 0">Criar Nova Prova</h4>
+                        <div class="form-row">
+                            <label style="font-size:13px;color:var(--muted)">Componente Curricular</label>
+                            <select class="input"><option>L?ngua Portuguesa</option><option>Matem?tica</option></select>
+                            <label style="font-size:13px;color:var(--muted)">Ciclo de Avalia??o</label>
+                            <select class="input"><option>2026.1 ? Primeiro Semestre</option></select>
+                            <label style="font-size:13px;color:var(--muted)">S?rie / Ano</label>
+                            <select class="input"><option>9? Ano</option></select>
+                            <label style="font-size:13px;color:var(--muted)">N?mero de Quest?es</label>
+                            <select class="input"><option>20 quest?es (padr?o)</option></select>
+                            <div style="display:flex;justify-content:flex-start;margin-top:6px">
+                                <button class="btn" onclick="location.href='questoes.html'">Criar Prova</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h4 style="margin:0 0 8px 0">Gabarito da Prova</h4>
+                        <div style="font-size:13px;color:var(--muted);margin-bottom:10px">L?ngua Portuguesa ? 9? Ano ? Ciclo 2026.1</div>
+                        <div class="gabarito">
+                            <!-- sample gabarito cells -->
+                            <div class="cell">01</div>
+                            <div class="cell">02</div>
+                            <div class="cell">03</div>
+                            <div class="cell">04</div>
+                            <div class="cell">05</div>
+                            <div class="cell">06</div>
+                            <div class="cell">07</div>
+                            <div class="cell">08</div>
+                            <div class="cell">09</div>
+                            <div class="cell">10</div>
+                            <div class="cell">11</div>
+                            <div class="cell">12</div>
+                            <div class="cell">13</div>
+                            <div class="cell">14</div>
+                            <div class="cell">15</div>
+                            <div class="cell">16</div>
+                            <div class="cell">17</div>
+                            <div class="cell">18</div>
+                            <div class="cell">19</div>
+                            <div class="cell">20</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px">
+                        <div style="display:flex;align-items:center;gap:12px"><div style="font-weight:600">Quest?es da Prova</div><div class="meta" style="font-size:13px;color:var(--muted)">20 / 20 quest?es configuradas</div></div>
+                        <div style="display:flex;gap:8px;align-items:center"><button class="small-btn">+ Adicionar Quest?o</button></div>
+                    </div>
+
+                    <div class="question-list">
+                        <div class="question">
+                            <div class="q-head"><div style="font-weight:600">Quest?o 01</div><div class="top-right"><button class="small-btn"><i class="mdi mdi-pencil-outline"></i></button><button class="small-btn"><i class="mdi mdi-delete-outline" style="color:#ef4444"></i></button></div></div>
+                            <div style="color:var(--muted);margin-bottom:8px">De acordo com o texto apresentado, qual ? o principal recurso estil?stico utilizado pelo autor para expressar o sentimento de nostalgia na narrativa?</div>
+                            <div class="options">
+                                <div class="opt"><div class="label">A</div><div>Met?fora, comparando o passado a um sonho distante</div></div>
+                                <div class="opt selected"><div class="label">B</div><div>Ironia, contrastando o presente com mem?rias agrad?veis</div></div>
+                                <div class="opt"><div class="label">C</div><div>Hip?rbole, exagerando as qualidades do per?odo descrito</div></div>
+                                <div class="opt"><div class="label">D</div><div>Prosopopeia, dando vida aos objetos mencionados</div></div>
+                                <div class="opt"><div class="label">E</div><div>Sinesestesia, misturando sensa??es de diferentes sentidos</div></div>
+                            </div>
+                            <div class="meta">Gabarito: <span style="color:var(--success);font-weight:700">Alternativa B (correta)</span></div>
+                        </div>
+
+                        <div class="question">
+                            <div class="q-head"><div style="font-weight:600">Quest?o 02</div><div class="top-right"><button class="small-btn"><i class="mdi mdi-pencil-outline"></i></button><button class="small-btn"><i class="mdi mdi-delete-outline" style="color:#ef4444"></i></button></div></div>
+                            <div style="color:var(--muted);margin-bottom:8px">Qual das alternativas a seguir apresenta corretamente o uso da crase segundo as normas da gram?tica contempor?nea da L?ngua Portuguesa?</div>
+                            <div class="options">
+                                <div class="opt"><div class="label">A</div><div>Fui ? escola amanh? cedo</div></div>
+                                <div class="opt selected"><div class="label">B</div><div>Ironia, contrastando o presente com mem?rias agrad?veis</div></div>
+                                <div class="opt"><div class="label">C</div><div>Hip?rbole, exagerando as qualidades do per?odo descrito</div></div>
+                                <div class="opt"><div class="label">D</div><div>Prosopopeia, dando vida aos objetos mencionados</div></div>
+                                <div class="opt"><div class="label">E</div><div>Sinesestesia, misturando sensa??es de diferentes sentidos</div></div>
+                            </div>
+                            <div class="meta">Gabarito: <span style="color:var(--success);font-weight:700">Alternativa B (correta)</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="crud.js"></script>
+</body>
+</html>
+
+

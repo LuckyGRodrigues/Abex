@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Recuperar senha ? EduGest?o</title>
+  <link href="https://cdn.jsdelivr.net/npm/@mdi/font@6.9.96/css/materialdesignicons.min.css" rel="stylesheet">
+  <style>
+    :root{--bg:#f3f6fb;--panel:#eef4ff;--card:#ffffff;--muted:#6b7280;--primary:#0b63e5;--primary-2:#0a57c2;--success-bg:#e8faf0;--success-text:#047857}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;color:#0f172a}
+    body{background:linear-gradient(90deg,var(--bg) 0%, #fbfdff 100%)}
+    .wrap{display:flex;height:100vh;align-items:stretch}
+    .hero{flex:1;background:var(--panel);padding:56px 64px;display:flex;flex-direction:column;gap:28px;align-items:flex-start}
+    .logo{width:42px;height:42px;border-radius:8px;background:linear-gradient(180deg,var(--primary),var(--primary-2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    .hero .panel{width:100%;max-width:520px;height:220px;background:rgba(11,99,229,0.06);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px}
+    .hero .panel i{font-size:40px;color:var(--primary);background:rgba(11,99,229,0.08);width:76px;height:76px;border-radius:50%;display:flex;align-items:center;justify-content:center}
+    .side{width:520px;display:flex;align-items:center;justify-content:center;padding:56px}
+    .card{width:100%;background:var(--card);border-radius:14px;padding:28px 32px;box-shadow:0 10px 30px rgba(15,23,42,0.06);border:1px solid rgba(15,23,42,0.03)}
+    .back{display:inline-flex;align-items:center;gap:8px;color:var(--primary);text-decoration:none;font-size:14px;margin-bottom:10px}
+    .iconCircle{width:48px;height:48px;border-radius:50%;background:rgba(11,99,229,0.06);display:flex;align-items:center;justify-content:center;margin-top:6px}
+    h2{margin:14px 0 6px 0;font-size:20px;font-weight:600}
+    p.lead{margin:0 0 14px 0;color:var(--muted);line-height:1.45}
+    .input{display:flex;align-items:center;border:1px solid #e6eef9;border-radius:10px;padding:12px 14px;background:#fff}
+    .input input{border:0;outline:none;font-size:14px;flex:1}
+    .input:focus-within{box-shadow:0 6px 20px rgba(11,99,229,0.08);border-color:var(--primary-2)}
+    .btn{margin-top:18px;background:linear-gradient(180deg,var(--primary),var(--primary-2));color:#fff;border:0;padding:13px;border-radius:10px;width:100%;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:10px}
+    .btn i{font-size:16px}
+    .success{background:var(--success-bg);border:1px solid rgba(4,120,87,0.08);padding:16px;border-radius:10px;margin-top:16px;color:var(--success-text);display:flex;gap:12px;align-items:flex-start}
+    .success i{font-size:20px;color:var(--success-text);background:rgba(4,120,87,0.06);border-radius:50%;width:36px;height:36px;display:flex;align-items:center;justify-content:center}
+    .foot{margin-top:12px;text-align:center;color:var(--muted)}
+    @media(max-width:900px){.wrap{flex-direction:column}.hero{display:none}.side{width:100%;padding:20px}}
+  </style>
+  <script>
+    function enviarRecuperacao(e){
+      e.preventDefault();
+      const btn=document.getElementById('sendBtn');
+      const box=document.getElementById('successBox');
+      btn.disabled=true;btn.textContent='Enviando...';
+      setTimeout(()=>{btn.textContent='Enviar link de recupera??o';btn.disabled=false;box.style.display='block';},900);
+    }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="logo">EG</div>
+        <div><div style="font-weight:600;color:#0f172a">EduGest?o</div><div style="font-size:13px;color:var(--muted)">Gest?o Educacional</div></div>
+      </div>
+      <div class="panel" role="presentation">
+        <i class="mdi mdi-email-outline"></i>
+        <div style="font-weight:600">Recupera??o de acesso segura</div>
+        <div style="color:var(--muted);font-size:14px;max-width:360px;text-align:center">Enviaremos as instru??es para seu e-mail cadastrado</div>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="card">
+        <a class="back" href="login.html"><i class="mdi mdi-arrow-left"></i> Voltar ao login</a>
+        <h2>Esqueceu sua senha?</h2>
+        <p class="lead">N?o se preocupe! Insira seu e-mail abaixo e enviaremos um link para redefinir sua senha.</p>
+
+        <form onsubmit="enviarRecuperacao(event)">
+          <label style="font-size:13px;color:var(--muted);display:block;margin-top:10px;margin-bottom:8px">E-mail cadastrado</label>
+          <div class="input"><i class="mdi mdi-email-outline" style="margin-right:8px;color:#94a3b8"></i><input type="email" placeholder="seu@email.com" required></div>
+          <button id="sendBtn" class="btn" type="submit"><i class="mdi mdi-send-outline"></i> Enviar link de recupera??o</button>
+        </form>
+
+        <div id="successBox" class="success" style="display:none">
+          <strong>E-mail enviado com sucesso!</strong>
+          <div style="margin-top:6px;color:var(--muted);font-size:13px">Verifique sua caixa de entrada. O link expira em 24 horas.</div>
+        </div>
+
+        <div class="foot">N?o recebeu? <a href="#">Reenviar e-mail</a></div>
+      </div>
+    </div>
+  </div>
+    <script src="crud.js"></script>
+</body>
+</html>
+
+

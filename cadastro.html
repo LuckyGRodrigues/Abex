@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Criar conta > EduGestão</title>
+  <link href="https://cdn.jsdelivr.net/npm/@mdi/font@6.9.96/css/materialdesignicons.min.css" rel="stylesheet">
+  <style>
+    :root{--bg:#f3f6fb;--panel:#e9f1ff;--card:#ffffff;--muted:#6b7280;--primary:#0b63e5;--danger:#ef4444;--green:#10b981}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+    body{background:linear-gradient(90deg,var(--bg) 0%, #fbfdff 100%)}
+    .wrap{display:flex;height:100vh;align-items:stretch}
+    .hero{flex:1;background:var(--panel);padding:56px 64px;display:flex;flex-direction:column;gap:28px;align-items:flex-start}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(180deg,#0b63e5,#0a57c2);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+    .hero .mock{width:100%;max-width:520px;height:180px;background:rgba(255,255,255,0.5);border-radius:14px}
+    h1{font-size:22px;margin:0;color:#0f172a}
+    .lead{color:var(--muted);max-width:520px}
+    .side{width:540px;display:flex;align-items:center;justify-content:center;padding:48px}
+    .card{width:100%;background:var(--card);border-radius:12px;padding:28px 32px;box-shadow:0 8px 28px rgba(11,99,229,0.08);border:1px solid rgba(15,23,42,0.04)}
+    .card h2{margin:0 0 6px 0;font-size:20px;color:#0f172a}
+    .card p{margin:0 0 18px 0;color:var(--muted)}
+    .field{margin-bottom:12px}
+    label{display:block;font-size:13px;color:var(--muted);margin-bottom:8px}
+    .input{display:flex;align-items:center;border:1px solid #e6eef9;border-radius:8px;padding:10px 12px;background:#fff}
+    .input input{border:0;outline:none;font-size:14px;flex:1}
+    .input i{margin-right:8px;color:#94a3b8;font-size:18px}
+    .error{color:var(--danger);font-size:13px;margin-top:6px}
+    .pw-strength{height:8px;border-radius:6px;background:#eef2ff;overflow:hidden;margin-top:8px}
+    .pw-strength > span{display:block;height:100%;background:linear-gradient(90deg,#ef4444,#10b981);width:0}
+    .types{display:flex;gap:10px;margin-top:8px}
+    .type{flex:1;padding:12px;border-radius:10px;border:1px solid #e6eef9;text-align:center;cursor:pointer}
+    .type.selected{border-color:var(--primary);box-shadow:inset 0 0 0 2px rgba(11,99,229,0.06)}
+    .agree{display:flex;align-items:center;gap:8px;margin-top:12px}
+    .btn{margin-top:16px;background:var(--primary);color:#fff;border:0;padding:12px;border-radius:10px;width:100%;font-weight:600;cursor:pointer}
+    .foot{text-align:center;color:var(--muted);margin-top:10px}
+    @media(max-width:900px){.wrap{flex-direction:column}.side{width:100%;padding:20px}.hero{display:none}}
+  </style>
+  <script>
+    function toggleType(el){ document.querySelectorAll('.type').forEach(t=>t.classList.remove('selected')); el.classList.add('selected'); }
+    function updateStrength(pw){const bar=document.getElementById('pwBar');let score=0;if(pw.length>=8)score++;if(/[A-Z]/.test(pw))score++;if(/[0-9]/.test(pw))score++;if(/[^A-Za-z0-9]/.test(pw))score++;bar.style.width=(score/4*100)+'%';}
+    function submitCadastro(e){e.preventDefault();const name=document.getElementById('name');const email=document.getElementById('email');const pw=document.getElementById('pw');const pwc=document.getElementById('pwc');const errName=document.getElementById('errName');const errPw=document.getElementById('errPw');errName.textContent='';errPw.textContent='';if(!name.value.trim()){errName.textContent='Nome ? obrigat?rio';name.focus();return}if(pw.value.length<8){errPw.textContent='M?nimo 8 caracteres';pw.focus();return}if(pw.value!==pwc.value){errPw.textContent='As senhas n?o coincidem';pwc.focus();return}document.getElementById('createBtn').disabled=true;document.getElementById('createBtn').textContent='Criando conta...';setTimeout(()=>{window.location.href='dashboard.html'},900);
+    }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <div class="hero">
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="logo">EG</div>
+        <div><div style="font-weight:600;color:#0f172a">EduGestão</div><div style="font-size:13px;color:var(--muted)">Gestão Educacional</div></div>
+      </div>
+      <div class="mock" role="presentation"></div>
+      <div>
+        <h1><strong>Junte-se à Plataforma Educacional</strong></h1>
+        <p class="lead">Crie sua conta e comece a gerenciar turmas, aplicar avaliações e acompanhar o desempenho dos alunos.</p>
+        <div style="margin-top:18px;background:#fff;padding:14px;border-radius:8px;border:1px dashed rgba(15,23,42,0.04)">
+          <div style="display:flex;align-items:center;gap:12px"><div style="background:#0b63e5;color:#fff;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center">1</div><div>Preencha seus dados pessoais e acesso</div></div>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:8px"><div style="background:#0b63e5;color:#fff;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center">2</div><div>Defina seu perfil de acesso ao sistema</div></div>
+          <div style="display:flex;align-items:center;gap:12px;margin-top:8px"><div style="background:#0b63e5;color:#fff;border-radius:50%;width:32px;height:32px;display:flex;align-items:center;justify-content:center">3</div><div>Acesse o painel completo de gestão</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="side">
+      <div class="card">
+        <h2>Criar nova conta</h2>
+        <p>Preencha os campos abaixo para criar sua conta.</p>
+        <form onsubmit="submitCadastro(event)">
+          <div class="field"><label>Nome completo</label><div class="input"><i class="mdi mdi-account-outline"></i><input id="name" placeholder="Seu nome completo"></div><div id="errName" class="error"></div></div>
+          <div class="field"><label>E-mail</label><div class="input"><i class="mdi mdi-email-outline"></i><input id="email" type="email" placeholder="professor@escola.com.br"></div></div>
+          <div class="field"><label>Senha</label><div class="input"><i class="mdi mdi-lock-outline"></i><input id="pw" type="password" placeholder="Mínimo 8 caracteres" oninput="updateStrength(this.value)"></div>
+            <div class="pw-strength"><span id="pwBar"></span></div>
+          </div>
+          <div class="field"><label>Confirmar senha</label><div class="input"><i class="mdi mdi-lock-check-outline"></i><input id="pwc" type="password" placeholder="Repita a senha"></div><div id="errPw" class="error"></div></div>
+
+          <div class="field"><label>Tipo de usuário</label><div class="types"><div class="type selected" onclick="toggleType(this)"><i class="mdi mdi-shield-account-outline"></i><div>Administrador</div></div><div class="type" onclick="toggleType(this)"><i class="mdi mdi-home-city-outline"></i><div>Escola</div></div><div class="type" onclick="toggleType(this)"><i class="mdi mdi-clipboard-text-outline"></i><div>Aplicador</div></div></div></div>
+
+          <label class="agree"><input type="checkbox" required> Concordo com os Termos de Uso e Política de Privacidade da plataforma.</label>
+
+          <button id="createBtn" class="btn" type="submit">Criar conta</button>
+        </form>
+        <div class="foot">Já tem uma conta? <a href="login.html">Fazer login</a></div>
+      </div>
+    </div>
+  </div>
+    <script src="crud.js"></script>
+</body>
+</html>
+
+

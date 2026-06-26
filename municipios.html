@@ -1,0 +1,196 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Munic&iacute;pios - EduGest&atilde;o</title>
+    <link href="https://cdn.jsdelivr.net/npm/@mdi/font@6.9.96/css/materialdesignicons.min.css" rel="stylesheet">
+    <style>
+        :root{--bg:#f6f8fb;--accent:#0b63e5;--muted:#6b7280;--card:#fff}
+        html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;background:var(--bg);color:#0f172a}
+        .app{display:flex;min-height:100vh}
+        .sidebar{width:220px;background:linear-gradient(180deg,#fff,#fbfdff);border-right:1px solid rgba(15,23,42,0.04);padding:22px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between}
+        .brand{display:flex;align-items:center;gap:12px}
+        .logo{width:36px;height:36px;border-radius:8px;background:linear-gradient(180deg,var(--accent),#0a57c2);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+        nav{margin-top:24px}
+        nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:var(--muted);text-decoration:none;margin-bottom:6px}
+        nav a.active{background:rgba(11,99,229,0.06);color:var(--accent);font-weight:600}
+        .sectionTitle{font-size:12px;color:#94a3b8;margin:12px 6px}
+        .avatar{width:38px;height:38px;border-radius:50%;background:#0b63e5;color:#fff;display:flex;align-items:center;justify-content:center}
+        main{flex:1;padding:20px 28px}
+        .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+        .pageTitle{font-size:20px;font-weight:600}
+        .subtle{color:var(--muted);font-size:13px}
+        .controls{display:flex;gap:12px;align-items:center}
+        .search{padding:10px 12px;border-radius:8px;border:1px solid #e6eef9;min-width:340px}
+        .btn{background:linear-gradient(180deg,var(--accent),#0a57c2);color:#fff;padding:8px 12px;border-radius:8px;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+        .metrics{display:flex;gap:12px;margin-bottom:16px}
+        .metric{background:var(--card);padding:14px;border-radius:10px;border:1px solid rgba(15,23,42,0.03);flex:1;display:flex;align-items:center;gap:12px}
+        .metric-icon{width:44px;height:44px;border-radius:10px;background:#eef6ff;display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:20px}
+        .metric .meta{color:var(--muted);font-size:13px}
+        .metric .num{font-weight:700;font-size:20px}
+        .filtersRow{display:flex;gap:8px;align-items:center;margin:12px 0}
+        .select{padding:10px;border-radius:8px;border:1px solid #e6eef9;background:#fff}
+        .count{margin-left:auto;color:var(--muted);font-size:13px}
+        .tableWrap{background:var(--card);border-radius:10px;border:1px solid rgba(15,23,42,0.03);overflow:hidden}
+        table{width:100%;border-collapse:collapse}
+        th,td{padding:14px 16px;text-align:left;border-bottom:1px solid rgba(15,23,42,0.03);font-size:14px}
+        th{background:#fbfdff;color:var(--muted);font-weight:600}
+        td.actions{width:120px;text-align:right}
+        .avatarCell{display:flex;align-items:center;gap:10px}
+        .avatarCircle{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+        .status{padding:6px 10px;border-radius:8px;font-weight:600}
+        .status.green{background:#ecfdf5;color:#047857;border:1px solid rgba(4,120,87,0.08)}
+        .status.blue{background:#eef6ff;color:#0b63e5;border:1px solid rgba(11,99,229,0.08)}
+        .actionBtn{width:36px;height:36px;border-radius:8px;background:#fff;border:1px solid rgba(15,23,42,0.04);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+        .actionBtn.delete{color:#ef4444;margin-left:8px}
+        .pagination{display:flex;gap:8px;align-items:center;justify-content:flex-end;padding:12px}
+        .pageBtn{padding:8px 10px;border-radius:6px;border:1px solid rgba(15,23,42,0.04);background:#fff;cursor:pointer}
+        @media(max-width:1000px){.metrics{flex-direction:column}.controls{flex-direction:column;align-items:stretch}.search{width:100%;min-width:unset}.filtersRow{flex-wrap:wrap}.count{margin-left:0;width:100%}}
+    </style>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div>
+                <div class="brand"><div class="logo">EG</div><div><div style="font-weight:700">EduGest&atilde;o</div><div style="font-size:12px;color:var(--muted)">Gest&atilde;o Educacional</div></div></div>
+                <nav>
+                    <a href="dashboard.html"><i class="mdi mdi-view-dashboard-outline"></i> Dashboard</a>
+                    <a href="associacoes.html"><i class="mdi mdi-account-multiple-outline"></i> Associações</a>
+                    <a class="active" href="municipios.html"><i class="mdi mdi-map-marker-outline"></i> Municípios</a>
+                    <a href="escolas.html"><i class="mdi mdi-school-outline"></i> Escolas</a>
+                    <a href="turmas.html"><i class="mdi mdi-account-group-outline"></i> Turmas</a>
+                    <a href="aluno.html"><i class="mdi mdi-account-outline"></i> Alunos</a>
+                </nav>
+                <div class="sectionTitle">AVALIAÇÕES</div>
+                <nav>
+                    <a href="prova.html"><i class="mdi mdi-file-document-outline"></i> Provas</a>
+                    <a href="gabarito.html"><i class="mdi mdi-file-check-outline"></i> Gabaritos</a>
+                </nav>
+                <div class="sectionTitle">RELAT&Oacute;RIOS</div>
+                <nav>
+                    <a href="relatorios.html"><i class="mdi mdi-chart-box-outline"></i> Desempenho</a>
+                    <a href="#"><i class="mdi mdi-printer-outline"></i> Impress&atilde;o</a>
+                </nav>
+            </div>
+            <div style="margin-top:18px">
+                <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;background:linear-gradient(180deg,#fff,#fbfdff)"><div class="avatar">AD</div><div><div style="font-weight:600">Administrador</div><div style="font-size:12px;color:var(--muted)">admin@edugestao.gov.br</div></div></div>
+            </div>
+        </aside>
+
+        <main>
+            <div class="header">
+                <div>
+                    <div class="pageTitle">Munic&iacute;pios</div>
+                    <div class="subtle">Cadastros &rsaquo; Munic&iacute;pios</div>
+                </div>
+                <div class="controls">
+                    <input class="search" placeholder="Buscar por munic&iacute;pio, associa&ccedil;&atilde;o ou regi&atilde;o...">
+                    <button class="btn"><i class="mdi mdi-download"></i> Exportar PDF</button>
+                    <button class="btn"><i class="mdi mdi-map-marker-plus-outline"></i> Novo Munic&iacute;pio</button>
+                </div>
+            </div>
+
+            <div class="metrics">
+                <div class="metric"><div class="metric-icon"><i class="mdi mdi-map-marker-outline"></i></div><div><div class="num">47</div><div class="meta">Munic&iacute;pios Cadastrados</div></div></div>
+                <div class="metric"><div class="metric-icon"><i class="mdi mdi-account-multiple-outline"></i></div><div><div class="num">8</div><div class="meta">Associa&ccedil;&otilde;es Vinculadas</div></div></div>
+                <div class="metric"><div class="metric-icon"><i class="mdi mdi-school-outline"></i></div><div><div class="num">312</div><div class="meta">Escolas Atendidas</div></div></div>
+                <div class="metric"><div class="metric-icon"><i class="mdi mdi-account-outline"></i></div><div><div class="num">28.540</div><div class="meta">Alunos Matriculados</div></div></div>
+            </div>
+
+            <div class="filtersRow">
+                <select class="select"><option>Todas as Associa&ccedil;&otilde;es</option></select>
+                <select class="select"><option>Todas as Regi&otilde;es</option></select>
+                <select class="select"><option>Status: Ativos</option></select>
+                <select class="select"><option>Ciclo 2026.1</option></select>
+                <div class="count">Mostrando 1-7 de 47 munic&iacute;pios</div>
+            </div>
+
+            <div class="tableWrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>MUNIC&Iacute;PIO</th>
+                            <th>UF</th>
+                            <th>ASSOCIA&Ccedil;&Atilde;O</th>
+                            <th>REGI&Atilde;O</th>
+                            <th>ESCOLAS</th>
+                            <th>TURMAS</th>
+                            <th>ALUNOS</th>
+                            <th>STATUS</th>
+                            <th class="actions">A&Ccedil;&Otilde;ES</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="avatarCell"><div class="avatarCircle" style="background:#2b6ef6">JO</div><div>Joinville</div></td>
+                            <td>SC</td>
+                            <td>AMUNESC</td>
+                            <td>Planalto Norte</td>
+                            <td>82</td>
+                            <td>314</td>
+                            <td>9.440</td>
+                            <td><span class="status green">Ativo</span></td>
+                            <td class="actions"><button class="actionBtn"><i class="mdi mdi-pencil-outline"></i></button><button class="actionBtn delete"><i class="mdi mdi-delete-outline"></i></button></td>
+                        </tr>
+                        <tr>
+                            <td class="avatarCell"><div class="avatarCircle" style="background:#10b981">BL</div><div>Blumenau</div></td>
+                            <td>SC</td>
+                            <td>AMVE</td>
+                            <td>Vale Europeu</td>
+                            <td>31</td>
+                            <td>126</td>
+                            <td>3.580</td>
+                            <td><span class="status green">Ativo</span></td>
+                            <td class="actions"><button class="actionBtn"><i class="mdi mdi-pencil-outline"></i></button><button class="actionBtn delete"><i class="mdi mdi-delete-outline"></i></button></td>
+                        </tr>
+                        <tr>
+                            <td class="avatarCell"><div class="avatarCircle" style="background:#f59e0b">FL</div><div>Florian&oacute;polis</div></td>
+                            <td>SC</td>
+                            <td>GRANFPOLIS</td>
+                            <td>Grande Florian&oacute;polis</td>
+                            <td>47</td>
+                            <td>186</td>
+                            <td>5.820</td>
+                            <td><span class="status green">Ativo</span></td>
+                            <td class="actions"><button class="actionBtn"><i class="mdi mdi-pencil-outline"></i></button><button class="actionBtn delete"><i class="mdi mdi-delete-outline"></i></button></td>
+                        </tr>
+                        <tr>
+                            <td class="avatarCell"><div class="avatarCircle" style="background:#06b6d4">CH</div><div>Chapec&oacute;</div></td>
+                            <td>SC</td>
+                            <td>AMOSC</td>
+                            <td>Oeste de SC</td>
+                            <td>104</td>
+                            <td>402</td>
+                            <td>11.320</td>
+                            <td><span class="status green">Ativo</span></td>
+                            <td class="actions"><button class="actionBtn"><i class="mdi mdi-pencil-outline"></i></button><button class="actionBtn delete"><i class="mdi mdi-delete-outline"></i></button></td>
+                        </tr>
+                        <tr>
+                            <td class="avatarCell"><div class="avatarCircle" style="background:#ef4444">CR</div><div>Crici&uacute;ma</div></td>
+                            <td>SC</td>
+                            <td>AMESC</td>
+                            <td>Sul de SC</td>
+                            <td>58</td>
+                            <td>220</td>
+                            <td>6.220</td>
+                            <td><span class="status blue">Revis&atilde;o</span></td>
+                            <td class="actions"><button class="actionBtn"><i class="mdi mdi-pencil-outline"></i></button><button class="actionBtn delete"><i class="mdi mdi-delete-outline"></i></button></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="pagination">
+                    <button class="pageBtn">Anterior</button>
+                    <div class="pageBtn" style="background:var(--accent);color:#fff">1</div>
+                    <button class="pageBtn">2</button>
+                    <button class="pageBtn">3</button>
+                    <button class="pageBtn">Pr&oacute;xima</button>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="crud.js"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,161 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Relat?rios de Desempenho ? EduGest?o</title>
+    <link href="https://cdn.jsdelivr.net/npm/@mdi/font@6.9.96/css/materialdesignicons.min.css" rel="stylesheet">
+    <style>
+        :root{--bg:#f6f8fb;--accent:#0b63e5;--muted:#6b7280;--card:#fff}
+        html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;background:var(--bg);color:#0f172a}
+        .app{display:flex;min-height:100vh}
+        .sidebar{width:220px;background:linear-gradient(180deg,#fff,#fbfdff);border-right:1px solid rgba(15,23,42,0.04);padding:22px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between}
+        .brand{display:flex;align-items:center;gap:12px}
+        .logo{width:36px;height:36px;border-radius:8px;background:linear-gradient(180deg,var(--accent),#0a57c2);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+        nav{margin-top:24px}
+        nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:var(--muted);text-decoration:none;margin-bottom:6px}
+        nav a.active{background:rgba(11,99,229,0.06);color:var(--accent);font-weight:600}
+        .sectionTitle{font-size:12px;color:#94a3b8;margin:12px 6px}
+        .avatar{width:38px;height:38px;border-radius:50%;background:#0b63e5;color:#fff;display:flex;align-items:center;justify-content:center}
+        main{flex:1;padding:20px 28px}
+        .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+        .pageTitle{font-size:20px;font-weight:700}
+        .breadcrumb{color:var(--muted);font-size:13px;margin-top:6px}
+        .controls{display:flex;gap:12px;align-items:center}
+        .input{padding:10px;border-radius:8px;border:1px solid #e6eef9}
+        .btn{background:linear-gradient(180deg,var(--accent),#0a57c2);color:#fff;padding:8px 12px;border-radius:8px;border:0;cursor:pointer}
+        .filters{display:flex;gap:10px;margin-bottom:16px}
+        .card{background:var(--card);padding:16px;border-radius:10px;border:1px solid rgba(15,23,42,0.03)}
+        .metrics{display:flex;gap:12px;margin-bottom:16px}
+        .metric{flex:1;padding:14px;border-radius:10px;background:#fff;border:1px solid rgba(15,23,42,0.03);display:flex;align-items:center;gap:12px}
+        .metric .value{font-weight:700;font-size:20px}
+        .charts{display:grid;grid-template-columns:1fr 360px;gap:12px;margin-bottom:16px}
+        .bar{height:12px;background:#eef2ff;border-radius:999px;position:relative}
+        .bar > i{position:absolute;left:0;top:0;height:12px;border-radius:999px;background:var(--accent);display:block}
+        .table{background:var(--card);border-radius:10px;border:1px solid rgba(15,23,42,0.03);overflow:hidden}
+        table{width:100%;border-collapse:collapse}
+        th,td{padding:12px 16px;text-align:left;border-bottom:1px solid rgba(15,23,42,0.03);font-size:14px}
+        th{background:#fbfdff;color:var(--muted);font-weight:600}
+        .progress{height:10px;background:#eef2ff;border-radius:999px;position:relative}
+        .progress > b{position:absolute;left:0;top:0;height:10px;border-radius:999px;background:#10b981;display:block}
+    </style>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div>
+                <div class="brand"><div class="logo">EG</div><div><div style="font-weight:700">EduGest?o</div><div style="font-size:12px;color:var(--muted)">Gest?o Educacional</div></div></div>
+                <nav>
+                    <a href="dashboard.html"><i class="mdi mdi-view-dashboard-outline"></i> Dashboard</a>
+                    <a href="associacoes.html"><i class="mdi mdi-account-multiple-outline"></i> Associa??es</a>
+                    <a href="municipios.html"><i class="mdi mdi-map-marker-outline"></i> Munic?pios</a>
+                    <a href="escolas.html"><i class="mdi mdi-school-outline"></i> Escolas</a>
+                    <a href="turmas.html"><i class="mdi mdi-account-group-outline"></i> Turmas</a>
+                    <a href="aluno.html"><i class="mdi mdi-account-outline"></i> Alunos</a>
+                </nav>
+                <div class="sectionTitle">AVALIA??ES</div>
+                <nav>
+                    <a href="prova.html"><i class="mdi mdi-file-document-outline"></i> Provas</a>
+                    <a href="gabarito.html"><i class="mdi mdi-file-check-outline"></i> Gabaritos</a>
+                </nav>
+                <div class="sectionTitle">RELAT?RIOS</div>
+                <nav>
+                    <a class="active" href="relatorios.html"><i class="mdi mdi-chart-box-outline"></i> Desempenho</a>
+                    <a href="impressao.html"><i class="mdi mdi-printer-outline"></i> Impress?o</a>
+                </nav>
+            </div>
+            <div style="margin-top:18px">
+                <div style="display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;background:linear-gradient(180deg,#fff,#fbfdff)"><div class="avatar">AD</div><div><div style="font-weight:600">Administrador</div><div style="font-size:12px;color:var(--muted)">admin@edugestao.gov.br</div></div></div>
+            </div>
+        </aside>
+
+        <main>
+            <div class="header">
+                <div>
+                    <div class="pageTitle">Relat?rios de Desempenho</div>
+                    <div class="breadcrumb">Relat?rios ? Desempenho ? Ciclo 2026.1</div>
+                </div>
+                <div class="controls">
+                    <select class="input"><option>Ciclo 2026.1</option></select>
+                    <button class="btn">Exportar PDF</button>
+                </div>
+            </div>
+
+            <div class="filters">
+                <select class="input"><option>Todas Associa??es</option></select>
+                <select class="input"><option>Todos Munic?pios</option></select>
+                <select class="input"><option>Todas Escolas</option></select>
+                <select class="input"><option>Todas Turmas</option></select>
+                <select class="input"><option>Todas Disciplinas</option></select>
+                <button class="btn">Aplicar Filtros</button>
+            </div>
+
+            <div class="metrics">
+                <div class="metric"><div class="value">67,4%</div><div class="meta">M?dia Geral de Acertos</div></div>
+                <div class="metric"><div class="value">28.540</div><div class="meta">Alunos Avaliados</div></div>
+                <div class="metric"><div class="value">1.248</div><div class="meta">Turmas Avaliadas</div></div>
+                <div class="metric"><div class="value">93,2%</div><div class="meta">Taxa de Participa??o</div></div>
+            </div>
+
+            <div class="charts">
+                <div class="card">
+                    <strong>Desempenho por Turma</strong>
+                    <div style="display:flex;gap:10px;margin-top:12px;align-items:end">
+                        <div style="flex:1;background:#10b981;height:120px;border-radius:6px;display:flex;align-items:end;justify-content:center;color:#fff;padding:8px">9A<br><small style="font-weight:700">82%</small></div>
+                        <div style="flex:1;background:#2563eb;height:100px;border-radius:6px;display:flex;align-items:end;justify-content:center;color:#fff;padding:8px">8B<br><small style="font-weight:700">74%</small></div>
+                        <div style="flex:1;background:#2563eb;height:90px;border-radius:6px;display:flex;align-items:end;justify-content:center;color:#fff;padding:8px">7A<br><small style="font-weight:700">68%</small></div>
+                        <div style="flex:1;background:#f59e0b;height:70px;border-radius:6px;display:flex;align-items:end;justify-content:center;color:#fff;padding:8px">6C<br><small style="font-weight:700">55%</small></div>
+                        <div style="flex:1;background:#ef4444;height:60px;border-radius:6px;display:flex;align-items:end;justify-content:center;color:#fff;padding:8px">5B<br><small style="font-weight:700">43%</small></div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <strong>Acertos por Quest?o</strong>
+                    <div style="margin-top:12px;display:flex;flex-direction:column;gap:10px">
+                        <div style="display:flex;justify-content:space-between"><div>Q01</div><div>92%</div></div>
+                        <div class="bar"><i style="width:92%"></i></div>
+                        <div style="display:flex;justify-content:space-between"><div>Q02</div><div>80%</div></div>
+                        <div class="bar"><i style="width:80%"></i></div>
+                        <div style="display:flex;justify-content:space-between"><div>Q03</div><div>62%</div></div>
+                        <div class="bar"><i style="width:62%"></i></div>
+                        <div style="display:flex;justify-content:space-between"><div>Q04</div><div>70%</div></div>
+                        <div class="bar"><i style="width:70%"></i></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card table">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong>Desempenho Individual por Aluno</strong><div style="font-size:13px;color:var(--muted)">L?ngua Portuguesa ? 9? Ano A ? E.M. Santos Dumont <button class="btn" style="margin-left:10px;background:#eef2ff;color:var(--accent);padding:6px 10px;border-radius:8px;border:0">Gerar PDFs</button></div></div>
+                <table>
+                    <thead>
+                        <tr><th>ALUNO</th><th>MATR?CULA</th><th>ACERTOS</th><th>PERCENTUAL</th><th>DESEMPENHO</th><th>STATUS</th><th>A??ES</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Ana Maria Souza</td><td>2026001234</td><td>18/20</td><td style="color:#10b981">90%</td>
+                            <td style="width:240px"><div class="progress"><b style="width:90%"></b></div></td>
+                            <td><span style="background:#ecfdf5;color:#047857;padding:6px 10px;border-radius:8px;font-weight:700">Excelente</span></td>
+                            <td><button class="btn" style="background:#fff;color:var(--accent);border:1px solid rgba(15,23,42,0.04);padding:6px 10px;border-radius:8px">PDF</button></td>
+                        </tr>
+                        <tr>
+                            <td>Carlos Roberto Lima</td><td>2026001235</td><td>14/20</td><td style="color:#2563eb">70%</td>
+                            <td><div class="progress"><b style="width:70%"></b></div></td>
+                            <td><span style="background:#eff6ff;color:#1e40af;padding:6px 10px;border-radius:8px;font-weight:700">Satisfat?rio</span></td>
+                            <td><button class="btn" style="background:#fff;color:var(--accent);border:1px solid rgba(15,23,42,0.04);padding:6px 10px;border-radius:8px">PDF</button></td>
+                        </tr>
+                        <tr>
+                            <td>Julia Fernanda Costa</td><td>2026001302</td><td>11/20</td><td style="color:#f59e0b">55%</td>
+                            <td><div class="progress"><b style="width:55%"></b></div></td>
+                            <td><span style="background:#fff7ed;color:#92400e;padding:6px 10px;border-radius:8px;font-weight:700">Regular</span></td>
+                            <td><button class="btn" style="background:#fff;color:var(--accent);border:1px solid rgba(15,23,42,0.04);padding:6px 10px;border-radius:8px">PDF</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+    <script src="crud.js"></script>
+</body>
+</html>
+
+

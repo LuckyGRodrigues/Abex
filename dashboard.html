@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dashboard â€” EduGestão</title>
+    <link href="https://cdn.jsdelivr.net/npm/@mdi/font@6.9.96/css/materialdesignicons.min.css" rel="stylesheet">
+    <style>
+        :root{--bg:#f6f8fb;--sidebar:#ffffff;--accent:#0b63e5;--muted:#6b7280;--card:#ffffff}
+        html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;background:var(--bg);color:#0f172a}
+        .app{display:flex;height:100vh}
+        /* Sidebar */
+        .sidebar{width:220px;background:linear-gradient(180deg,#fff,#fbfdff);border-right:1px solid rgba(15,23,42,0.04);padding:22px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between}
+        .brand{display:flex;align-items:center;gap:12px}
+        .logo{width:36px;height:36px;border-radius:8px;background:linear-gradient(180deg,var(--accent),#0a57c2);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+        nav{margin-top:24px}
+        nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:8px;color:var(--muted);text-decoration:none;margin-bottom:6px}
+        nav a.active{background:rgba(11,99,229,0.06);color:var(--accent);font-weight:600}
+        .sectionTitle{font-size:12px;color:#94a3b8;margin:12px 6px}
+        .user{display:flex;align-items:center;gap:12px;padding:12px;border-radius:8px;background:linear-gradient(180deg,#fff,#fbfdff)}
+        .avatar{width:38px;height:38px;border-radius:50%;background:#0b63e5;color:#fff;display:flex;align-items:center;justify-content:center}
+
+        /* Main */
+        .main{flex:1;padding:20px 28px;overflow:auto}
+        .header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+        .pageTitle{font-size:20px;font-weight:600}
+        .subtle{color:var(--muted);font-size:13px}
+        .btnRow{display:flex;gap:10px;align-items:center}
+        .btn{background:linear-gradient(180deg,var(--accent),#0a57c2);color:#fff;padding:8px 12px;border-radius:8px;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+
+        /* metrics */
+        .metrics{display:grid;grid-template-columns:repeat(6,1fr);gap:14px;margin-bottom:18px}
+        .metric{background:var(--card);padding:16px;border-radius:10px;border:1px solid rgba(15,23,42,0.03);box-shadow:0 4px 12px rgba(11,99,229,0.04)}
+        .metric .label{font-size:13px;color:#94a3b8}
+        .metric .value{font-size:20px;font-weight:700;margin-top:6px}
+        .metric .delta{font-size:12px;color:var(--muted);margin-top:6px}
+
+        /* layout boxes */
+        .grid{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+        .cardBox{background:var(--card);padding:18px;border-radius:10px;border:1px solid rgba(15,23,42,0.03)}
+        .chart{height:180px;display:flex;align-items:flex-end;gap:14px;padding:10px}
+        .bar{width:56px;border-radius:6px 6px 0 0}
+        .list .item{display:flex;justify-content:space-between;align-items:center;padding:10px 8px;border-bottom:1px solid rgba(15,23,42,0.03)}
+
+        .bottom{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:16px}
+        .listCompact .row{display:flex;justify-content:space-between;padding:12px;border-bottom:1px solid rgba(15,23,42,0.03)}
+        .badge{padding:6px 10px;border-radius:8px;background:#f3f8ff;color:var(--accent);font-weight:600}
+
+        footer.small{margin-top:18px;color:var(--muted);font-size:13px}
+
+        @media(max-width:1100px){.metrics{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}.bottom{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+    <div class="app">
+        <aside class="sidebar">
+            <div>
+                <div class="brand"><div class="logo">EG</div><div><div style="font-weight:700">EduGestão</div><div style="font-size:12px;color:var(--muted)">GestÃ£o Educacional</div></div></div>
+                <nav>
+                    <a class="active" href="dashboard.html"><i class="mdi mdi-view-dashboard-outline"></i> Dashboard</a>
+                    <a href="associacoes.html"><i class="mdi mdi-account-multiple-outline"></i> Associações</a>
+                    <a href="municipios.html"><i class="mdi mdi-map-marker-outline"></i> Municípios</a>
+                    <a href="escolas.html"><i class="mdi mdi-school-outline"></i> Escolas</a>
+                    <a href="turmas.html"><i class="mdi mdi-account-group-outline"></i> Turmas</a>
+                    <a href="aluno.html"><i class="mdi mdi-account-outline"></i> Alunos</a>
+                </nav>
+                <div class="sectionTitle">AVALIAÇÕES</div>
+                <nav>
+                    <a href="prova.html"><i class="mdi mdi-file-document-outline"></i> Provas</a>
+                    <a href="#"><i class="mdi mdi-file-check-outline"></i> Gabaritos</a>
+                </nav>
+                <div class="sectionTitle">RELATÃ“RIOS</div>
+                <nav>
+                    <a href="relatorios.html"><i class="mdi mdi-chart-box-outline"></i> Desempenho</a>
+                    <a href="#"><i class="mdi mdi-printer-outline"></i> ImpressÃ£o</a>
+                </nav>
+            </div>
+
+            <div style="margin-top:18px">
+                <div class="user"><div class="avatar">AD</div><div><div style="font-weight:600">Administrador</div><div style="font-size:12px;color:var(--muted)">admin@edugestao.gov.br</div></div></div>
+            </div>
+        </aside>
+
+        <main class="main">
+            <div class="header">
+                <div>
+                    <div class="pageTitle">Dashboard</div>
+                    <div class="subtle">Início â€º Dashboard</div>
+                </div>
+                <div class="btnRow">
+                    <button class="btn"><i class="mdi mdi-bell-outline"></i></button>
+                    <button class="btn"><i class="mdi mdi-download"></i> Exportar PDF</button>
+                </div>
+            </div>
+
+            <div class="metrics">
+                <div class="metric"><div class="label">Associações</div><div class="value">8</div><div class="delta">â†‘ 2 este ano</div></div>
+                <div class="metric"><div class="label">Municípios</div><div class="value">47</div><div class="delta">â†‘ 5 este ano</div></div>
+                <div class="metric"><div class="label">Escolas</div><div class="value">312</div><div class="delta">â†‘ 18 este semestre</div></div>
+                <div class="metric"><div class="label">Turmas</div><div class="value">1.248</div><div class="delta">â†‘ 96 este ciclo</div></div>
+                <div class="metric"><div class="label">Alunos</div><div class="value">28.540</div><div class="delta">â†‘ 1.220 este ano</div></div>
+                <div class="metric"><div class="label">Provas Aplicadas</div><div class="value">4.680</div><div class="delta">â†‘ 340 este ciclo</div></div>
+            </div>
+
+            <div class="grid">
+                <div class="cardBox">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><strong>Desempenho MÃ©dio por Disciplina</strong><span class="subtle">Ciclo 2026.1</span></div>
+                    <div class="chart">
+                        <div style="display:flex;flex-direction:column;align-items:center"><div class="bar" style="height:120px;background:#2b6ef6"></div><div style="font-size:13px;margin-top:8px;color:#2b6ef6">Port.</div><div style="font-size:12px;color:#94a3b8">72%</div></div>
+                        <div style="display:flex;flex-direction:column;align-items:center"><div class="bar" style="height:95px;background:#10b981"></div><div style="font-size:13px;margin-top:8px;color:#10b981">Mat.</div><div style="font-size:12px;color:#94a3b8">61%</div></div>
+                        <div style="display:flex;flex-direction:column;align-items:center"><div class="bar" style="height:140px;background:#8b5cf6"></div><div style="font-size:13px;margin-top:8px;color:#8b5cf6">CiÃªn.</div><div style="font-size:12px;color:#94a3b8">79%</div></div>
+                        <div style="display:flex;flex-direction:column;align-items:center"><div class="bar" style="height:110px;background:#f59e0b"></div><div style="font-size:13px;margin-top:8px;color:#f59e0b">Hist.</div><div style="font-size:12px;color:#94a3b8">67%</div></div>
+                        <div style="display:flex;flex-direction:column;align-items:center"><div class="bar" style="height:85px;background:#06b6d4"></div><div style="font-size:13px;margin-top:8px;color:#06b6d4">Geog.</div><div style="font-size:12px;color:#94a3b8">52%</div></div>
+                    </div>
+                </div>
+
+                <div class="cardBox">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px"><strong>Comparativo entre Turmas</strong><span class="subtle">% de acertos</span></div>
+                    <div class="list">
+                        <div class="item"><div>9Âº Ano A â€” E.M. Santos Dumont</div><div style="color:#10b981">82%</div></div>
+                        <div class="item"><div>8Âº Ano B .â€” E.M. Castelo Branco</div><div style="color:#2563eb">74%</div></div>
+                        <div class="item"><div>7Âº Ano A ” E.M. Rio Branco</div><div style="color:#2563eb">68%</div></div>
+                        <div class="item"><div>6Âº Ano C >” E.M. IndependÃªncia</div><div style="color:#f59e0b">55%</div></div>
+                        <div class="item"><div>5Âº Ano B â€” E.M. Tiradentes</div><div style="color:#ef4444">43%</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bottom">
+                <div class="cardBox listCompact">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong>Ãšltimas Provas Cadastradas</strong><a href="#" style="color:var(--accent);font-size:13px">Ver todas</a></div>
+                    <div class="row"><div><strong>Lígua Portuguesa >” 9Âº Ano</strong><div style="font-size:12px;color:var(--muted)">20 questÃµes Â· Ciclo 2026.1</div></div><div class="badge">Aplicada</div></div>
+                    <div class="row"><div><strong>Matemática >” 8º Ano</strong><div style="font-size:12px;color:var(--muted)">20 questões Â· Ciclo 2026.1</div></div><div class="badge" style="background:#fff;color:#f59e0b;border:1px solid rgba(245,158,11,0.12)">Pendente</div></div>
+                    <div class="row"><div><strong>Ciências >” 7º Ano</strong><div style="font-size:12px;color:var(--muted)">20 questÃµes Â· Ciclo 2026.1</div></div><div class="badge" style="background:#fff;color:#10b981;border:1px solid rgba(16,185,129,0.08)">Aplicada</div></div>
+                    <div class="row"><div><strong>História >” 6º Ano</strong><div style="font-size:12px;color:var(--muted)">20 questÃµes Â· Ciclo 2026.1</div></div><div class="badge" style="background:#fff;color:#6b7280;border:1px solid rgba(15,23,42,0.04)">Rascunho</div></div>
+                </div>
+
+                <div class="cardBox">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><strong>Avisos Importantes</strong><div class="badge" style="background:#fff;color:#ef4444;border:1px solid rgba(239,68,68,0.06)">3</div></div>
+                    <div style="display:flex;flex-direction:column;gap:10px">
+                        <div style="display:flex;gap:10px;align-items:flex-start"><i class="mdi mdi-alert-circle-outline" style="color:#ef4444;font-size:20px"></i><div><strong>Prazo de gabaritos se encerrando</strong><div style="font-size:12px;color:var(--muted)">Vence em 2 dias Â· Ciclo 2026.1</div></div></div>
+                        <div style="display:flex;gap:10px;align-items:flex-start"><i class="mdi mdi-alert-outline" style="color:#f59e0b;font-size:20px"></i><div><strong>12 turmas sem gabarito lanÃ§ado</strong><div style="font-size:12px;color:var(--muted)">MunicÃ­pios: Joinville, Blumenau</div></div></div>
+                        <div style="display:flex;gap:10px;align-items:flex-start"><i class="mdi mdi-check-decagram" style="color:#10b981;font-size:20px"></i><div><strong>Novo ciclo 2026.2 disponÃ­vel</strong><div style="font-size:12px;color:var(--muted)">Configure as turmas para o prÃ³ximo ciclo</div></div></div>
+                    </div>
+                </div>
+            </div>
+
+            <footer class="small">© 2026 EduGestão” Plataforma de Gestão Educacional</footer>
+        </main>
+    </div>
+    <script src="crud.js"></script>
+</body>
+</html>
+
+
